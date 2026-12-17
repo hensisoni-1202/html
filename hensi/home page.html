@@ -1,0 +1,470 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>ALORA GEMS | Jewellery Store</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', sans-serif;
+        }
+
+        body {
+            background: #fff;
+            color: #222;
+        }
+
+        /* Navigation */
+
+        header {
+            background: #111;
+            color: white;
+            padding: 20px 7%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 28px;
+            color: #d8b45a;
+            font-weight: bold;
+            letter-spacing: 3px;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin-left: 25px;
+            font-size: 15px;
+            transition: 0.3s;
+        }
+
+        nav a:hover {
+            color: #d8b45a;
+        }
+
+        /* Hero Section */
+
+        .hero {
+            height: 550px;
+            background:
+            linear-gradient(rgba(0,0,0,0.3),rgba(0,0,0,0.5)),
+            url('https://images.unsplash.com/photo-1617038220319-276d3cfab638?w=1600');
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            align-items: center;
+            padding: 8%;
+            color: white;
+        }
+
+        .hero-content {
+            max-width: 550px;
+        }
+
+        .hero h1 {
+            font-size: 55px;
+            color: #f4d58d;
+            margin-bottom: 20px;
+        }
+
+        .hero p {
+            font-size: 18px;
+            margin-bottom: 30px;
+            line-height: 1.7;
+        }
+
+        .btn {
+            display: inline-block;
+            background: #d8b45a;
+            color: #111;
+            padding: 14px 30px;
+            text-decoration: none;
+            border-radius: 4px;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .btn:hover {
+            background: white;
+            transform: translateY(-3px);
+        }
+
+        /* Categories */
+
+        .section-title {
+            text-align: center;
+            padding: 55px 15px 35px;
+        }
+
+        .section-title h2 {
+            font-size: 35px;
+            color: #9c7628;
+            margin-bottom: 10px;
+        }
+
+        .section-title p {
+            color: #777;
+        }
+
+        .categories {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+            padding: 0 7% 50px;
+        }
+
+        .category {
+            text-align: center;
+            background: #faf7f0;
+            padding: 15px;
+            border-radius: 10px;
+            transition: 0.3s;
+        }
+
+        .category:hover {
+            transform: translateY(-8px);
+        }
+
+        .category img {
+            width: 100%;
+            height: 210px;
+            object-fit: cover;
+            border-radius: 8px;
+        }
+
+        .category h3 {
+            margin-top: 15px;
+            color: #6e511c;
+        }
+
+        /* Products */
+
+        .products {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 25px;
+            padding: 0 7% 60px;
+        }
+
+        .product {
+            background: white;
+            border: 1px solid #eee;
+            border-radius: 10px;
+            overflow: hidden;
+            text-align: center;
+            transition: 0.3s;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.06);
+        }
+
+        .product:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.12);
+        }
+
+        .product img {
+            width: 100%;
+            height: 230px;
+            object-fit: cover;
+        }
+
+        .product h3 {
+            margin: 15px 5px 8px;
+        }
+
+        .price {
+            color: #a47c28;
+            font-size: 19px;
+            font-weight: bold;
+            margin-bottom: 15px;
+        }
+
+        .buy-btn {
+            display: inline-block;
+            background: #171717;
+            color: white;
+            padding: 10px 25px;
+            text-decoration: none;
+            border-radius: 5px;
+            margin-bottom: 18px;
+        }
+
+        .buy-btn:hover {
+            background: #c49a3a;
+            color: black;
+        }
+
+        /* Offer Banner */
+
+        .offer {
+            background: #17130e;
+            color: white;
+            text-align: center;
+            padding: 55px 20px;
+        }
+
+        .offer h2 {
+            color: #e7c879;
+            font-size: 35px;
+            margin-bottom: 15px;
+        }
+
+        .offer p {
+            margin-bottom: 25px;
+        }
+
+        /* Footer */
+
+        footer {
+            background: #090909;
+            color: white;
+            text-align: center;
+            padding: 30px 15px;
+        }
+
+        footer h2 {
+            color: #d8b45a;
+            margin-bottom: 15px;
+        }
+
+        footer p {
+            margin: 8px;
+            color: #ccc;
+        }
+
+        @media(max-width: 850px) {
+            .categories, .products {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            header {
+                flex-direction: column;
+                gap: 18px;
+            }
+
+            nav a {
+                margin: 8px;
+            }
+
+            .hero h1 {
+                font-size: 40px;
+            }
+        }
+
+        @media(max-width: 500px) {
+            .categories, .products {
+                grid-template-columns: 1fr;
+            }
+
+            .hero {
+                height: 450px;
+            }
+        }
+
+    </style>
+</head>
+
+<body>
+
+<!-- Navigation Bar -->
+
+<header>
+
+    <div class="logo">ALORA GEMS</div>
+
+    <nav>
+        <a href="#">Home</a>
+        <a href="#categories">Collections</a>
+        <a href="#products">Products</a>
+        <a href="#about">About</a>
+        <a href="#contact">Contact</a>
+    </nav>
+
+</header>
+
+
+<!-- Hero Section -->
+
+<section class="hero">
+
+    <div class="hero-content">
+
+        <h1>Elegance In Every Piece</h1>
+
+        <p>
+            Discover our exclusive jewellery collection.
+            Beautiful designs, timeless elegance and luxury
+            made just for you.
+        </p>
+
+        <a href="#products" class="btn">SHOP NOW</a>
+
+    </div>
+
+</section>
+
+
+<!-- Categories -->
+
+<section id="categories">
+
+    <div class="section-title">
+
+        <h2>Our Collections</h2>
+
+        <p>Explore jewellery made for every special moment.</p>
+
+    </div>
+
+    <div class="categories">
+
+        <div class="category">
+            <img src="https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?w=600">
+            <h3>Necklaces</h3>
+        </div>
+
+        <div class="category">
+            <img src="https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?w=600">
+            <h3>Earrings</h3>
+        </div>
+
+        <div class="category">
+            <img src="https://images.unsplash.com/photo-1611591437281-460bfbe1220a?w=600">
+            <h3>Bracelets</h3>
+        </div>
+
+        <div class="category">
+            <img src="https://images.unsplash.com/photo-1605100804763-247f67b3557e?w=600">
+            <h3>Rings</h3>
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- Featured Products -->
+
+<section id="products">
+
+    <div class="section-title">
+
+        <h2>Trending Jewellery</h2>
+
+        <p>Our most loved designs for you.</p>
+
+    </div>
+
+    <div class="products">
+
+        <div class="product">
+
+            <img src="https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?w=600">
+
+            <h3>Golden Necklace</h3>
+
+            <p class="price">₹4,999</p>
+
+            <a href="#" class="buy-btn">Buy Now</a>
+
+        </div>
+
+
+        <div class="product">
+
+            <img src="https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?w=600">
+
+            <h3>Diamond Earrings</h3>
+
+            <p class="price">₹3,499</p>
+
+            <a href="#" class="buy-btn">Buy Now</a>
+
+        </div>
+
+
+        <div class="product">
+
+            <img src="https://images.unsplash.com/photo-1611591437281-460bfbe1220a?w=600">
+
+            <h3>Luxury Bracelet</h3>
+
+            <p class="price">₹2,999</p>
+
+            <a href="#" class="buy-btn">Buy Now</a>
+
+        </div>
+
+
+        <div class="product">
+
+            <img src="https://images.unsplash.com/photo-1605100804763-247f67b3557e?w=600">
+
+            <h3>Diamond Ring</h3>
+
+            <p class="price">₹5,999</p>
+
+            <a href="#" class="buy-btn">Buy Now</a>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- Special Offer -->
+
+<section class="offer">
+
+    <h2>Special Festive Collection</h2>
+
+    <p>Get up to 30% OFF on selected jewellery collections.</p>
+
+    <a href="#products" class="btn">EXPLORE NOW</a>
+
+</section>
+
+
+<!-- About -->
+
+<section id="about">
+
+    <div class="section-title">
+
+        <h2>About Alora Gems</h2>
+
+        <p>
+            Alora Gems brings you beautiful and elegant jewellery
+            designed to make every occasion special.
+            Celebrate your beauty with our timeless collection.
+        </p>
+
+    </div>
+
+</section>
+
+
+<!-- Footer -->
+
+<footer id="contact">
+
+    <h2>ALORA GEMS</h2>
+
+    <p>Luxury Jewellery | Timeless Beauty</p>
+
+    <p>Email: support@aloragems.com</p>
+
+    <p>Phone: +91 98765 43210</p>
+
+    <p>© 2026 Alora Gems. All Rights Reserved.</p>
+
+</footer>
+
+</body>
+</html>
