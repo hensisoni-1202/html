@@ -1,0 +1,513 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Alora Gems - Collections</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+body {
+    background: #faf9f6;
+    color: #222;
+}
+
+/* HEADER */
+
+header {
+    background: #111;
+    color: white;
+    padding: 20px 6%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.logo {
+    font-size: 28px;
+    font-weight: bold;
+    color: #d6b45c;
+    letter-spacing: 3px;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    margin: 0 12px;
+    font-size: 15px;
+}
+
+nav a:hover {
+    color: #d6b45c;
+}
+
+/* BANNER */
+
+.banner {
+    height: 300px;
+    background:
+    linear-gradient(rgba(0,0,0,.4),rgba(0,0,0,.5)),
+    url('https://images.unsplash.com/photo-1617038220319-276d3cfab638?w=1400');
+    background-size: cover;
+    background-position: center;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    color: white;
+}
+
+.banner h1 {
+    font-size: 48px;
+    color: #f2d58b;
+}
+
+.banner p {
+    margin-top: 15px;
+    font-size: 17px;
+}
+
+/* SEARCH */
+
+.search {
+    text-align: center;
+    padding: 30px 15px;
+}
+
+.search input {
+    width: 60%;
+    max-width: 500px;
+    padding: 13px;
+    border: 1px solid #ccc;
+    border-radius: 25px;
+    font-size: 15px;
+    outline: none;
+}
+
+/* CATEGORY */
+
+.categories {
+    text-align: center;
+    padding: 15px;
+}
+
+.categories a {
+    display: inline-block;
+    background: #17130e;
+    color: white;
+    padding: 12px 25px;
+    text-decoration: none;
+    margin: 7px;
+    border-radius: 25px;
+    transition: .3s;
+}
+
+.categories a:hover {
+    background: #d6b45c;
+    color: black;
+}
+
+/* TITLE */
+
+.title {
+    text-align: center;
+    padding: 35px 10px;
+}
+
+.title h2 {
+    font-size: 34px;
+    color: #a47c28;
+}
+
+.title p {
+    color: #777;
+    margin-top: 10px;
+}
+
+/* PRODUCT GRID */
+
+.products {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 25px;
+    padding: 10px 6% 60px;
+}
+
+.card {
+    background: white;
+    text-align: center;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 4px 15px rgba(0,0,0,.08);
+    transition: .3s;
+}
+
+.card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 10px 25px rgba(0,0,0,.15);
+}
+
+.card img {
+    width: 100%;
+    height: 240px;
+    object-fit: cover;
+    transition: .4s;
+}
+
+.card:hover img {
+    transform: scale(1.04);
+}
+
+.card h3 {
+    margin: 15px 5px 8px;
+    font-size: 18px;
+}
+
+.card p {
+    color: #a47c28;
+    font-weight: bold;
+    font-size: 20px;
+    margin-bottom: 15px;
+}
+
+.card button {
+    background: #17130e;
+    color: white;
+    padding: 11px 20px;
+    border: none;
+    border-radius: 5px;
+    margin-bottom: 20px;
+    cursor: pointer;
+}
+
+.card button:hover {
+    background: #d6b45c;
+    color: black;
+}
+
+/* FOOTER */
+
+footer {
+    background: #111;
+    color: white;
+    text-align: center;
+    padding: 35px 15px;
+}
+
+footer h2 {
+    color: #d6b45c;
+    margin-bottom: 12px;
+}
+
+footer p {
+    margin: 8px;
+    color: #ccc;
+}
+
+/* RESPONSIVE */
+
+@media(max-width: 900px) {
+    .products {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media(max-width: 550px) {
+    header {
+        justify-content: center;
+        text-align: center;
+    }
+
+    nav a {
+        display: inline-block;
+        margin: 7px;
+    }
+
+    .products {
+        grid-template-columns: 1fr;
+    }
+
+    .banner h1 {
+        font-size: 35px;
+    }
+
+    .search input {
+        width: 90%;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- HEADER -->
+
+<header>
+
+    <div class="logo">ALORA GEMS</div>
+
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="collection.html">Collections</a>
+        <a href="login.html">Login</a>
+        <a href="#">About</a>
+        <a href="#">Contact</a>
+    </nav>
+
+</header>
+
+
+<!-- BANNER -->
+
+<section class="banner">
+
+    <div>
+        <h1>Our Exclusive Collections</h1>
+        <p>Discover Jewellery That Defines Your Elegance</p>
+    </div>
+
+</section>
+
+
+<!-- SEARCH -->
+
+<div class="search">
+
+    <input type="text" id="searchBox"
+    placeholder="Search your favourite jewellery..."
+    onkeyup="searchProducts()">
+
+</div>
+
+
+<!-- CATEGORY BUTTONS -->
+
+<div class="categories">
+
+    <a href="#gold">Gold</a>
+    <a href="#diamond">Diamond</a>
+    <a href="#silver">Silver</a>
+    <a href="#pearl">Pearl</a>
+    <a href="#all">All Jewellery</a>
+
+</div>
+
+
+<!-- GOLD COLLECTION -->
+
+<div class="title" id="gold">
+    <h2>Gold Collection</h2>
+    <p>Elegant gold jewellery for every occasion</p>
+</div>
+
+<div class="products" id="all">
+
+    <div class="card">
+        <img src="https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?w=600">
+        <h3>Golden Necklace</h3>
+        <p>₹12,999</p>
+        <button onclick="addCart('Golden Necklace')">Add to Cart</button>
+    </div>
+
+    <div class="card">
+        <img src="https://images.unsplash.com/photo-1611652022419-a9419f74343d?w=600">
+        <h3>Gold Pendant</h3>
+        <p>₹8,499</p>
+        <button onclick="addCart('Gold Pendant')">Add to Cart</button>
+    </div>
+
+    <div class="card">
+        <img src="https://images.unsplash.com/photo-1611591437281-460bfbe1220a?w=600">
+        <h3>Gold Bracelet</h3>
+        <p>₹6,999</p>
+        <button onclick="addCart('Gold Bracelet')">Add to Cart</button>
+    </div>
+
+    <div class="card">
+        <img src="https://images.unsplash.com/photo-1605100804763-247f67b3557e?w=600">
+        <h3>Gold Ring</h3>
+        <p>₹5,499</p>
+        <button onclick="addCart('Gold Ring')">Add to Cart</button>
+    </div>
+
+</div>
+
+
+<!-- DIAMOND COLLECTION -->
+
+<div class="title" id="diamond">
+    <h2>Diamond Collection</h2>
+    <p>Shine brighter with our diamond designs</p>
+</div>
+
+<div class="products">
+
+    <div class="card">
+        <img src="https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?w=600">
+        <h3>Diamond Earrings</h3>
+        <p>₹15,999</p>
+        <button onclick="addCart('Diamond Earrings')">Add to Cart</button>
+    </div>
+
+    <div class="card">
+        <img src="https://images.unsplash.com/photo-1599459183200-59c7687a0277?w=600">
+        <h3>Diamond Necklace</h3>
+        <p>₹25,999</p>
+        <button onclick="addCart('Diamond Necklace')">Add to Cart</button>
+    </div>
+
+    <div class="card">
+        <img src="https://images.unsplash.com/photo-1603561591411-07134e71a2a9?w=600">
+        <h3>Diamond Ring</h3>
+        <p>₹18,499</p>
+        <button onclick="addCart('Diamond Ring')">Add to Cart</button>
+    </div>
+
+    <div class="card">
+        <img src="https://images.unsplash.com/photo-1617038260897-41a1f14a8ca0?w=600">
+        <h3>Diamond Pendant</h3>
+        <p>₹13,999</p>
+        <button onclick="addCart('Diamond Pendant')">Add to Cart</button>
+    </div>
+
+</div>
+
+
+<!-- SILVER COLLECTION -->
+
+<div class="title" id="silver">
+    <h2>Silver Collection</h2>
+    <p>Beautiful silver designs for your everyday style</p>
+</div>
+
+<div class="products">
+
+    <div class="card">
+        <img src="https://images.unsplash.com/photo-1611591437281-460bfbe1220a?w=600">
+        <h3>Silver Bracelet</h3>
+        <p>₹2,499</p>
+        <button onclick="addCart('Silver Bracelet')">Add to Cart</button>
+    </div>
+
+    <div class="card">
+        <img src="https://images.unsplash.com/photo-1605100804763-247f67b3557e?w=600">
+        <h3>Silver Ring</h3>
+        <p>₹1,999</p>
+        <button onclick="addCart('Silver Ring')">Add to Cart</button>
+    </div>
+
+    <div class="card">
+        <img src="https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?w=600">
+        <h3>Silver Necklace</h3>
+        <p>₹3,499</p>
+        <button onclick="addCart('Silver Necklace')">Add to Cart</button>
+    </div>
+
+    <div class="card">
+        <img src="https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?w=600">
+        <h3>Silver Earrings</h3>
+        <p>₹1,499</p>
+        <button onclick="addCart('Silver Earrings')">Add to Cart</button>
+    </div>
+
+</div>
+
+
+<!-- PEARL COLLECTION -->
+
+<div class="title" id="pearl">
+    <h2>Pearl Collection</h2>
+    <p>Classic pearl jewellery with timeless beauty</p>
+</div>
+
+<div class="products">
+
+    <div class="card">
+        <img src="https://images.unsplash.com/photo-1617038260897-41a1f14a8ca0?w=600">
+        <h3>Pearl Necklace</h3>
+        <p>₹4,999</p>
+        <button onclick="addCart('Pearl Necklace')">Add to Cart</button>
+    </div>
+
+    <div class="card">
+        <img src="https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?w=600">
+        <h3>Pearl Earrings</h3>
+        <p>₹2,999</p>
+        <button onclick="addCart('Pearl Earrings')">Add to Cart</button>
+    </div>
+
+    <div class="card">
+        <img src="https://images.unsplash.com/photo-1611652022419-a9419f74343d?w=600">
+        <h3>Pearl Bracelet</h3>
+        <p>₹3,499</p>
+        <button onclick="addCart('Pearl Bracelet')">Add to Cart</button>
+    </div>
+
+    <div class="card">
+        <img src="https://images.unsplash.com/photo-1603561591411-07134e71a2a9?w=600">
+        <h3>Designer Pearl Ring</h3>
+        <p>₹3,999</p>
+        <button onclick="addCart('Designer Pearl Ring')">Add to Cart</button>
+    </div>
+
+</div>
+
+
+<!-- FOOTER -->
+
+<footer>
+
+    <h2>ALORA GEMS</h2>
+
+    <p>Luxury Jewellery | Timeless Beauty</p>
+
+    <p>Email: support@aloragems.com</p>
+
+    <p>Phone: +91 98765 43210</p>
+
+    <p>© 2026 Alora Gems. All Rights Reserved.</p>
+
+</footer>
+
+
+<script>
+
+function addCart(product) {
+    alert(product + " added to your cart!");
+}
+
+function searchProducts() {
+
+    var input = document.getElementById("searchBox").value.toLowerCase();
+
+    var cards = document.getElementsByClassName("card");
+
+    for (var i = 0; i < cards.length; i++) {
+
+        var name = cards[i].getElementsByTagName("h3")[0].innerText.toLowerCase();
+
+        if (name.includes(input)) {
+            cards[i].style.display = "";
+        }
+        else {
+            cards[i].style.display = "none";
+        }
+
+    }
+
+}
+
+</script>
+
+</body>
+</html>
