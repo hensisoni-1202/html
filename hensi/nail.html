@@ -1,0 +1,466 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>VELVET TIPS - Nail Store</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Georgia, serif;
+        }
+
+        body {
+            background-color: #fff0f5;
+        }
+
+        /* LOGIN PAGE */
+
+        #login {
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(135deg, #8e315b, #e9a6c2);
+        }
+
+        .login-box {
+            background: white;
+            width: 350px;
+            padding: 35px;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: 0 5px 20px #59243c;
+        }
+
+        .login-box h1 {
+            color: #a33b68;
+            margin-bottom: 10px;
+        }
+
+        .login-box p {
+            margin-bottom: 25px;
+            color: #777;
+        }
+
+        .login-box input {
+            width: 100%;
+            padding: 12px;
+            margin: 10px 0;
+            border: 1px solid #d9a2b9;
+            border-radius: 7px;
+        }
+
+        .login-box button {
+            width: 100%;
+            padding: 12px;
+            background: #a33b68;
+            color: white;
+            border: none;
+            border-radius: 7px;
+            cursor: pointer;
+            margin-top: 15px;
+            font-size: 16px;
+        }
+
+        /* HOME PAGE */
+
+        #home {
+            display: none;
+        }
+
+        header {
+            background: #7d284d;
+            color: white;
+            padding: 25px;
+            text-align: center;
+        }
+
+        header h1 {
+            font-size: 38px;
+            letter-spacing: 4px;
+        }
+
+        header p {
+            margin-top: 8px;
+        }
+
+        nav {
+            background: #f3c2d5;
+            padding: 17px;
+            text-align: center;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: #6c2344;
+            margin: 15px;
+            font-weight: bold;
+        }
+
+        .banner {
+            height: 350px;
+            background: linear-gradient(#0005,#0005),
+            url("https://images.unsplash.com/photo-1604654894610-df63bc536371?w=1400")
+            center/cover;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            color: white;
+        }
+
+        .banner h2 {
+            font-size: 45px;
+        }
+
+        .banner p {
+            font-size: 20px;
+            margin: 15px;
+        }
+
+        .section-title {
+            text-align: center;
+            color: #8e315b;
+            margin: 35px;
+            font-size: 30px;
+        }
+
+        .products {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 25px;
+            padding: 20px;
+        }
+
+        .card {
+            background: white;
+            width: 250px;
+            border-radius: 12px;
+            overflow: hidden;
+            text-align: center;
+            box-shadow: 0 3px 12px #d9a2b9;
+            padding-bottom: 20px;
+        }
+
+        .card img {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+        }
+
+        .card h3 {
+            color: #8e315b;
+            margin: 15px;
+        }
+
+        .card p {
+            color: #555;
+            margin: 10px;
+        }
+
+        .price {
+            font-size: 20px;
+            font-weight: bold;
+            color: #a33b68;
+        }
+
+        .card button {
+            background: #a33b68;
+            color: white;
+            border: none;
+            padding: 11px 22px;
+            border-radius: 6px;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+
+        .about {
+            background: #f5cbdc;
+            padding: 45px;
+            text-align: center;
+            color: #6c2344;
+        }
+
+        .about p {
+            max-width: 750px;
+            margin: 15px auto;
+            line-height: 1.7;
+        }
+
+        footer {
+            background: #7d284d;
+            color: white;
+            text-align: center;
+            padding: 25px;
+        }
+
+        @media(max-width:600px) {
+            nav a {
+                display: inline-block;
+                margin: 8px;
+            }
+
+            .banner h2 {
+                font-size: 30px;
+            }
+        }
+
+    </style>
+</head>
+
+<body>
+
+<!-- LOGIN PAGE -->
+
+<div id="login">
+
+    <div class="login-box">
+
+        <h1>VELVET TIPS</h1>
+
+        <p>Welcome To The World Of Nail Beauty 💗</p>
+
+        <form onsubmit="loginUser(event)">
+
+            <input type="text" placeholder="Enter Username" required>
+
+            <input type="email" placeholder="Enter Email" required>
+
+            <input type="password" placeholder="Enter Password" required>
+
+            <button type="submit">LOGIN</button>
+
+        </form>
+
+        <p style="margin-top:20px;">
+            Your Beauty, Your Style!
+        </p>
+
+    </div>
+
+</div>
+
+
+<!-- HOME PAGE -->
+
+<div id="home">
+
+    <header>
+
+        <h1>VELVET TIPS</h1>
+
+        <p>Luxury Nail Products & Beautiful Nail Art</p>
+
+    </header>
+
+
+    <nav>
+
+        <a href="#home">HOME</a>
+
+        <a href="#products">PRODUCTS</a>
+
+        <a href="#about">ABOUT</a>
+
+        <a href="#contact">CONTACT</a>
+
+        <a href="#" onclick="logoutUser()">LOGOUT</a>
+
+    </nav>
+
+
+    <div class="banner">
+
+        <div>
+
+            <h2>BEAUTY AT YOUR FINGERTIPS</h2>
+
+            <p>Discover Your Perfect Nail Style</p>
+
+        </div>
+
+    </div>
+
+
+    <h2 class="section-title" id="products">
+        OUR BEAUTIFUL COLLECTION
+    </h2>
+
+
+    <div class="products">
+
+        <div class="card">
+
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSulW2Nk39KvMgOEpv93evDt5edNc14FzqMKIm29kvq5Q&s=10">
+
+            <h3>cuticle oil</h3>
+
+
+            <p class="price">₹199</p>
+
+            <button onclick="addCart('Pink Nail Polish',199)">
+                Add To Cart
+            </button>
+
+        </div>
+
+
+        <div class="card">
+
+            <img src="https://images.unsplash.com/photo-1604654894610-df63bc536371?w=500">
+
+            <h3>Nail Art Kit</h3>
+
+            <p>Complete Nail Art Collection</p>
+
+            <p class="price">₹499</p>
+
+            <button onclick="addCart('Nail Art Kit',499)">
+                Add To Cart
+            </button>
+
+        </div>
+
+
+        <div class="card">
+
+            <img src="https://images.unsplash.com/photo-1610992015732-2449b76344bc?w=500">
+
+            <h3>Luxury Nail Paint</h3>
+
+            <p>Premium Glossy Nail Colour</p>
+
+            <p class="price">₹299</p>
+
+            <button onclick="addCart('Luxury Nail Paint',299)">
+                Add To Cart
+            </button>
+
+        </div>
+
+
+        <div class="card">
+
+            <img src="https://images.unsplash.com/photo-1610992015732-2449b76344bc?w=500">
+
+            <h3>Nail Care Set</h3>
+
+            <p>Perfect Care For Your Nails</p>
+
+            <p class="price">₹399</p>
+
+            <button onclick="addCart('Nail Care Set',399)">
+                Add To Cart
+            </button>
+
+        </div>
+
+
+        <div class="card">
+
+            <img src="https://images.unsplash.com/photo-1632345031435-8727f6897d53?w=500">
+
+            <h3>Glossy Nail Polish</h3>
+
+            <p>Shiny And Attractive Finish</p>
+
+            <p class="price">₹249</p>
+
+            <button onclick="addCart('Glossy Nail Polish',249)">
+                Add To Cart
+            </button>
+
+        </div>
+
+
+        <div class="card">
+
+            <img src="https://images.unsplash.com/photo-1604654894610-df63bc536371?w=500">
+
+            <h3>Nail Extension Kit</h3>
+
+            <p>Create Your Dream Nail Look</p>
+
+            <p class="price">₹699</p>
+
+            <button onclick="addCart('Nail Extension Kit',699)">
+                Add To Cart
+            </button>
+
+        </div>
+
+    </div>
+
+
+    <div class="about" id="about">
+
+        <h2>ABOUT VELVET TIPS</h2>
+
+        <p>
+            Welcome to Velvet Tips, your beautiful destination
+            for premium nail products. We offer stylish nail
+            polishes, nail art kits, nail care products and
+            accessories. Our mission is to make every nail
+            look beautiful, creative and unique.
+        </p>
+
+    </div>
+
+
+    <footer id="contact">
+
+        <h2>VELVET TIPS</h2>
+
+        <p>Contact: velvetips@gmail.com</p>
+
+        <p>Instagram: @velvettips</p>
+
+        <p>© 2026 Velvet Tips. All Rights Reserved.</p>
+
+        <p>Made With 💗 For Nail Lovers</p>
+
+    </footer>
+
+</div>
+
+
+<script>
+
+    function loginUser(event) {
+
+        event.preventDefault();
+
+        document.getElementById("login").style.display = "none";
+
+        document.getElementById("home").style.display = "block";
+
+        window.scrollTo(0,0);
+
+    }
+
+
+    function logoutUser() {
+
+        document.getElementById("home").style.display = "none";
+
+        document.getElementById("login").style.display = "flex";
+
+        window.scrollTo(0,0);
+
+    }
+
+
+    function addCart(name,price) {
+
+        alert(name + " added to your cart! Price: ₹" + price);
+
+    }
+
+</script>
+
+</body>
+</html>
